@@ -12,11 +12,11 @@ export function Services({ onRequest }: Props) {
       <div className="band">
         <div className="container section">
           <SectionHead
-            num="03"
+            num="05"
             kicker="Serviços"
             titleId="servicos-title"
-            title="Do primeiro rascunho ao sistema em produção."
-            lede="Atuamos onde fazemos diferença de verdade. Se o seu desafio não se encaixa exatamente em um destes formatos, conte para a gente: o escopo se ajusta ao problema."
+            title="Precisa de mais do que um site?"
+            lede="Para operações que precisam de sistemas, painéis ou aplicativos, desenvolvemos sob medida. Conte o seu desafio: o escopo se ajusta ao problema."
           />
           <ul className="service-grid">
             {enabledServices.map((s, i) => (

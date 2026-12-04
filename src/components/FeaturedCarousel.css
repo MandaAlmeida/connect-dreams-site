@@ -1,0 +1,83 @@
+/* Portfolio carousel: one site per slide (laptop + phone mockup).
+   Native horizontal scroll-snap = swipe on touch; arrows and dots drive it on desktop. */
+.carousel {
+  margin-bottom: clamp(48px, 6vw, 80px);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  overflow: hidden;
+}
+.carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+
+.featured {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) clamp(16px, 2vw, 24px);
+}
+@media (max-width: 880px) { .featured { grid-template-columns: 1fr; } }
+
+.featured__mockup { position: relative; padding-right: 14%; padding-bottom: 6%; }
+.device-laptop__screen {
+  padding: 2.2% 2.2% 0;
+  border-radius: 14px 14px 0 0;
+  background: #1a1816;
+  box-shadow: var(--shadow-3);
+}
+.device-laptop__screen img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px 4px 0 0; }
+.device-laptop__base { height: 14px; margin-inline: -6%; border-radius: 0 0 14px 14px; background: #bdb8b1; }
+.device-laptop__base::after {
+  content: ""; display: block; width: 16%; height: 5px; margin-inline: auto;
+  border-radius: 0 0 8px 8px; background: #8f8a83;
+}
+.device-phone {
+  position: absolute; right: 0; bottom: 0;
+  width: 26%;
+  padding: 2.4%;
+  border-radius: 22px;
+  background: #1a1816;
+  box-shadow: var(--shadow-3);
+}
+/* Same ratio as the phone captures (390x664 viewport), so nothing is cropped. */
+.device-phone img { width: 100%; height: auto; aspect-ratio: 600 / 1021; object-fit: cover; object-position: top; border-radius: 14px; }
+
+.featured__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.featured__title { margin-top: var(--space-1); font-size: var(--text-xl); letter-spacing: -0.03em; line-height: 1.1; }
+.featured__segment { margin-top: calc(var(--space-2) * -1); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--text-subtle); }
+.featured__text { max-width: 44ch; font-size: var(--text-md); line-height: 1.6; color: var(--text-muted); }
+.featured .btn { margin-top: var(--space-2); white-space: normal; }
+
+/* Gentle entrance for the slide content when it becomes active */
+@media (prefers-reduced-motion: no-preference) {
+  .featured .device-phone { transition: transform 700ms var(--ease-out); }
+  .featured[aria-hidden="true"] .device-phone { transform: translateY(16px); }
+}
+
+.carousel__controls {
+  display: flex; align-items: center; gap: var(--space-5);
+  padding: var(--space-4) clamp(24px, 4vw, 56px) clamp(24px, 3vw, 40px);
+}
+.carousel__count { min-width: 4.5em; font-size: var(--text-sm); color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+.carousel__count strong { color: var(--text); font-weight: var(--weight-strong); }
+.carousel__dots { display: flex; gap: 6px; flex: 1; }
+.carousel__dot {
+  position: relative;
+  width: 10px; height: 10px; padding: 0;
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--divider);
+  cursor: pointer;
+  transition: width var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+/* Bigger hit area than the visible dot */
+.carousel__dot::before { content: ""; position: absolute; inset: -12px -4px; }
+.carousel__dot.is-active { width: 32px; background: var(--accent); }
+.carousel__arrows { display: flex; gap: var(--space-2); }

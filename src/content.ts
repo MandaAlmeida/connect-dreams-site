@@ -53,7 +53,7 @@ export type Project = {
   /** URL da capa. Vazio = capa tipográfica gerada. */
   cover?: string;
   /** Capturas de tela (src + descrição para leitores de tela). Vazio = blocos de exemplo. */
-  gallery: { src: string; alt: string }[];
+  gallery: { src: string; alt: string; portrait?: boolean }[];
 };
 
 /** Arquivos em public/ (funciona em qualquer subpasta de hospedagem). */
@@ -62,9 +62,169 @@ const GTS = "projects/gestao-contabil-crm/";
 const GTW = "projects/goldtech-site/";
 const ATL = "projects/atual-autopecas/";
 const GAL = "projects/galeria-de-arte/";
+const TOT = "projects/total-pecas/";
+
+/* ---------- WhatsApp: cada botão abre a conversa com uma mensagem pronta ---------- */
+export const waLink = (message: string) =>
+  `https://wa.me/${CONFIG.contacts.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+
+export const WA_MESSAGES = {
+  geral: "Olá! Vim pelo site da Connect Dreams e gostaria de saber mais sobre a criação de um site.",
+  expresso: "Olá! Vim pelo site da Connect Dreams e quero contratar o Site Expresso (R$ 500).",
+  profissional: "Olá! Vim pelo site da Connect Dreams e quero contratar o Site Profissional (R$ 1.000).",
+  sobMedida: "Olá! Vim pelo site da Connect Dreams e gostaria de um orçamento para um projeto sob medida.",
+};
+
+/* ---------- Planos e preços ---------- */
+export type Plan = {
+  id: string;
+  name: string;
+  price: string;
+  priceNote: string;
+  badge?: string;
+  featured?: boolean;
+  ideal: string;
+  includes: string[];
+  deadline?: string;
+  cta: string;
+  message: string;
+};
+
+export const PLANS: Plan[] = [
+  {
+    id: "expresso",
+    name: "Site Expresso",
+    price: "R$ 500",
+    priceNote: "pagamento único",
+    ideal: "Ideal para começar rápido no Google.",
+    includes: [
+      "Página única (One-Page)",
+      "Apresentação da empresa e dos serviços",
+      "Botão flutuante de WhatsApp",
+      "Mapa de localização",
+      "Design adaptado para celular",
+    ],
+    deadline: "Entrega em até 3 dias úteis",
+    cta: "Contratar Site Expresso",
+    message: WA_MESSAGES.expresso,
+  },
+  {
+    id: "profissional",
+    name: "Site Profissional",
+    price: "R$ 1.000",
+    priceNote: "pagamento único",
+    badge: "Mais escolhido",
+    featured: true,
+    ideal: "Ideal para empresas que querem passar máxima autoridade.",
+    includes: [
+      "Até 4 páginas (Início, Sobre, Serviços/Produtos, Contato)",
+      "Botões de WhatsApp estratégicos",
+      "Formulário de orçamento",
+      "SEO local otimizado para o Google",
+    ],
+    deadline: "Entrega em até 7 dias úteis",
+    cta: "Contratar Site Profissional",
+    message: WA_MESSAGES.profissional,
+  },
+  {
+    id: "sob-medida",
+    name: "Sistemas & Projetos Sob Medida",
+    price: "Sob consulta",
+    priceNote: "orçamento personalizado",
+    ideal: "Para operações que precisam de mais do que um site.",
+    includes: [
+      "Catálogo completo de produtos",
+      "Painéis administrativos",
+      "Integrações com outros sistemas",
+      "Aplicativos",
+    ],
+    cta: "Solicitar Orçamento",
+    message: WA_MESSAGES.sobMedida,
+  },
+];
+
+export const PLANS_NOTE =
+  "Planos opcionais de hospedagem, domínio e manutenção mensal a partir de R$ 79/mês.";
+
+/* ---------- Portfólio: carrossel de sites em destaque (notebook + celular) ---------- */
+export type Featured = {
+  name: string;
+  segment: string;
+  url: string;
+  text: string;
+  desktop: string;
+  mobile: string;
+};
+
+export const FEATURED: Featured[] = [
+  {
+    name: "Total Comércio de Peças",
+    segment: "Autopeças · Divinópolis e Nova Serrana",
+    url: "https://totalcomerciodepecas.com.br/",
+    text: "Vitrine digital desenvolvida para facilitar o contato de clientes locais e agilizar pedidos de orçamento via WhatsApp.",
+    desktop: asset(TOT + "desktop.jpg"),
+    mobile: asset(TOT + "mobile.jpg"),
+  },
+  {
+    name: "Atual Autopeças",
+    segment: "Autopeças · Sete Lagoas",
+    url: "https://atualautopecassetelagoas.com.br/",
+    text: "Site em domínio próprio que leva quem pesquisa peças no Google direto ao orçamento pelo WhatsApp, com categorias, marcas e rota até a loja.",
+    desktop: asset(ATL + "mockup-desktop.jpg"),
+    mobile: asset(ATL + "mockup-mobile.jpg"),
+  },
+  {
+    name: "Gold Tech Sistemas",
+    segment: "Software para varejo · Sete Lagoas",
+    url: "https://goldtechsistemas.vercel.app/",
+    text: "Landing page que apresenta o sistema, mostra a confiança de mais de 230 clientes e transforma visitas em pedidos de demonstração.",
+    desktop: asset(GTW + "mockup-desktop.jpg"),
+    mobile: asset(GTW + "mockup-mobile.jpg"),
+  },
+];
 
 // Para ocultar um projeto sem apagá-lo, use published: false.
 export const PROJECTS: Project[] = [
+  {
+    id: "total-pecas",
+    published: true,
+    category: "Aplicações web",
+    name: "Site da Total Comércio de Peças",
+    summary:
+      "Vitrine digital de uma rede de autopeças de Divinópolis e Nova Serrana, feita para levar clientes locais direto ao orçamento pelo WhatsApp.",
+    problem:
+      "Com duas lojas em cidades diferentes, o cliente precisava descobrir rápido qual unidade fica mais perto, como chegar e como pedir um orçamento sem precisar ligar.",
+    solution:
+      "Site responsivo com hero de chamada direta, seção institucional, diferenciais de qualidade e preço, cartões das duas lojas com endereço, telefone, WhatsApp e rota no mapa, página de garantia, formulário de contato e botão flutuante de WhatsApp em todas as telas.",
+    stack: ["HTML", "CSS", "JavaScript", "Google Maps", "WhatsApp"],
+    demoUrl: "https://totalcomerciodepecas.com.br/",
+    demoLabel: "Ver site",
+    repoUrl: "",
+    cover: asset(TOT + "desktop.jpg"),
+    gallery: [
+      {
+        src: asset(TOT + "quem-somos.jpg"),
+        alt: "Seção Quem Somos e faixa com os diferenciais qualidade e procedência e melhor preço da cidade",
+      },
+      {
+        src: asset(TOT + "lojas.jpg"),
+        alt: "Cartões das lojas de Divinópolis e Nova Serrana com endereço, telefone, WhatsApp e botão Como chegar",
+      },
+      {
+        src: asset(TOT + "garantia.jpg"),
+        alt: "Seção Nossa Garantia com a lista de compromissos da loja",
+      },
+      {
+        src: asset(TOT + "contato.jpg"),
+        alt: "Seção Fale Conosco com e-mails, telefones, horário de funcionamento e formulário de mensagem",
+      },
+      {
+        src: asset(TOT + "mobile.jpg"),
+        alt: "Versão do site no celular, com chamada principal e botões de WhatsApp e orçamento",
+        portrait: true,
+      },
+    ],
+  },
   {
     id: "gestao-contabil-crm",
     published: true,
@@ -372,37 +532,21 @@ export const STEPS: {
   icon: IconName;
   title: string;
   text: string;
-  output: string;
 }[] = [
   {
-    icon: "search",
-    title: "Entendimento",
-    text: "Conhecemos a necessidade, os objetivos e os desafios do cliente, e quem vai usar a solução.",
-    output: "Resumo do problema e objetivos",
+    icon: "message",
+    title: "Escolha seu plano",
+    text: "Você escolhe entre o Site Expresso ou o Site Profissional direto pelo WhatsApp.",
   },
   {
-    icon: "branch",
-    title: "Planejamento",
-    text: "Definimos escopo, prioridades, arquitetura e estratégia de entrega.",
-    output: "Escopo, cronograma e arquitetura",
-  },
-  {
-    icon: "code",
-    title: "Desenvolvimento",
-    text: "Construímos a solução em ciclos curtos, com boas práticas de engenharia e revisões frequentes.",
-    output: "Versões funcionais a cada ciclo",
-  },
-  {
-    icon: "checks",
-    title: "Validação",
-    text: "Testamos com dados e usuários reais, corrigimos e refinamos a aplicação.",
-    output: "Testes e ajustes aprovados",
+    icon: "package",
+    title: "Envie suas informações",
+    text: "Você preenche um formulário rápido com seu logo, fotos, serviços e endereço.",
   },
   {
     icon: "rocket",
-    title: "Entrega e evolução",
-    text: "Publicamos a solução, acompanhamos o uso e planejamos melhorias quando necessário.",
-    output: "Sistema em produção e documentação",
+    title: "Site no ar em até 7 dias",
+    text: "Nós desenvolvemos, configuramos tudo e entregamos pronto para receber clientes.",
   },
 ];
 
@@ -499,8 +643,9 @@ export const CONTACT_PREFS = ["E-mail", "WhatsApp", "Ligação"] as const;
 
 export const NAV = [
   { id: "inicio", label: "Início" },
-  { id: "projetos", label: "Projetos" },
-  { id: "servicos", label: "Serviços" },
+  { id: "planos", label: "Planos" },
+  { id: "projetos", label: "Portfólio" },
+  { id: "processo", label: "Como funciona" },
   { id: "sobre", label: "Sobre nós" },
   // { id: 'sobre-mim', label: 'Sobre mim' }, // seção desativada por enquanto (ver App.tsx)
   { id: "contato", label: "Contato" },
@@ -510,8 +655,13 @@ export const NAV = [
 
 export const publishedProjects = PROJECTS.filter((p) => p.published !== false);
 export const enabledServices = SERVICES.filter((s) => s.enabled);
-// Opções de "Tipo de projeto" no formulário: só os serviços ativos (enabled: true) + "Outro".
-export const projectTypes = [...enabledServices.map((s) => s.title), "Outro"];
+// Opções de "Tipo de projeto" no formulário: os planos de site, os serviços ativos (enabled: true) e "Outro".
+export const projectTypes = [
+  "Site Expresso",
+  "Site Profissional",
+  ...enabledServices.map((s) => s.title),
+  "Outro",
+];
 
 // "Vamos conversar" no detalhe de um projeto: categoria do projeto -> serviço equivalente.
 const CATEGORY_TO_SERVICE: Record<string, string> = {

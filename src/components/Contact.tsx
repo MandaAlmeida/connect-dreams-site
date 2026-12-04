@@ -1,4 +1,4 @@
-import { BUDGETS, CONFIG, CONTACT_PREFS, projectTypes } from '../content';
+import { BUDGETS, CONFIG, CONTACT_PREFS, WA_MESSAGES, projectTypes, waLink } from '../content';
 import { MESSAGE_MAX, type useContactForm } from '../hooks/useContactForm';
 import { reveal } from '../hooks/useReveal';
 import { Icon, type IconName } from './Icon';
@@ -12,7 +12,7 @@ export function contactChannels(): Channel[] {
   const digits = c.whatsapp.replace(/\D/g, '');
   const bare = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
   return [
-    { label: 'WhatsApp', icon: 'message', href: digits ? 'https://wa.me/' + digits : '', display: digits ? '+' + digits : '', external: true },
+    { label: 'WhatsApp', icon: 'message', href: digits ? waLink(WA_MESSAGES.geral) : '', display: digits ? '+' + digits : '', external: true },
     { label: 'E-mail', icon: 'mail', href: c.email ? 'mailto:' + c.email : '', display: c.email, external: false },
     { label: 'LinkedIn', icon: 'linkedin', href: c.linkedin, display: bare(c.linkedin), external: true },
     { label: 'GitHub', icon: 'github', href: c.github, display: bare(c.github), external: true },
@@ -42,8 +42,8 @@ export function Contact({ form }: { form: Form }) {
           <span className="contact-band__ring contact-band__ring--a" aria-hidden="true" />
           <span className="contact-band__ring contact-band__ring--b" aria-hidden="true" />
           <div className="container contact-band__inner" ref={reveal} data-reveal>
-            {/* 06 enquanto a seção "Sobre mim" estiver desativada; volte para 07 ao reativá-la. */}
-            <p className="contact-band__kicker"><span>06</span> Contato</p>
+            {/* 07 enquanto a seção "Sobre mim" estiver desativada; volte para 08 ao reativá-la. */}
+            <p className="contact-band__kicker"><span>07</span> Contato</p>
             <h2 id="contato-title" className="contact-band__title">
               <span>Tem uma ideia ou um desafio para resolver?</span>
               <span>Vamos construir a solução juntos.</span>
