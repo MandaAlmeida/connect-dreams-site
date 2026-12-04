@@ -2,6 +2,7 @@ import { CATEGORIES, CONFIG, pad, publishedProjects } from '../content';
 import { useCategoryFilter } from '../hooks/useCategoryFilter';
 import { projectHref } from '../hooks/useProjectRoute';
 import { reveal, stagger } from '../hooks/useReveal';
+import { FeaturedCarousel } from './FeaturedCarousel';
 import { Icon } from './Icon';
 import { hueOf, ProjectCover } from './ProjectCover';
 import { SectionHead } from './SectionHead';
@@ -18,12 +19,14 @@ export function Projects() {
   return (
     <section id="projetos" className="section container" aria-labelledby="projetos-title">
       <SectionHead
-        num="02"
-        kicker="Projetos"
+        num="03"
+        kicker="Portfólio"
         titleId="projetos-title"
-        title="Software construído para resolver problemas reais."
-        lede="Cada projeto mostra o problema, a solução e as decisões técnicas por trás dela. Filtre por categoria e abra os detalhes para ver tecnologias, links e capturas de tela."
+        title="Sites e sistemas que já estão no ar."
+        lede="Negócios reais que hoje recebem clientes pela internet. Abra cada projeto para ver o desafio, a solução e as telas."
       />
+
+      <FeaturedCarousel />
 
       <div className="filters" role="group" aria-label="Filtrar projetos por categoria">
         {filters.map((f) => (

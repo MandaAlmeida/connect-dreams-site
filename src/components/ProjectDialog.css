@@ -72,6 +72,8 @@
 }
 .shot { display: block; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--hairline); }
 @media (hover: hover) { .shot:hover img { transform: scale(1.03); } }
+/* Phone captures: keep them phone-sized instead of filling the column */
+.shot--portrait { max-width: 200px; }
 .shot-placeholder {
   display: grid; place-items: center;
   aspect-ratio: 4 / 3;

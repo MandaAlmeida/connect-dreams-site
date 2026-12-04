@@ -7,7 +7,7 @@ export function About() {
     <section id="sobre" className="section container" aria-labelledby="sobre-title">
       <div className="about">
         <div className="about__intro" ref={reveal} data-reveal>
-          <p className="kicker"><span>05</span><span>Sobre nós</span></p>
+          <p className="kicker"><span>06</span><span>Sobre nós</span></p>
           <h2 id="sobre-title" className="about__title">
             Todo projeto começa pelo entendimento e termina em algo que funciona.
           </h2>

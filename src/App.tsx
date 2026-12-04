@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 // import { Founder } from './components/Founder';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Plans } from './components/Plans';
 import { Process } from './components/Process';
 import { ProjectDialog } from './components/ProjectDialog';
 import { Projects } from './components/Projects';
@@ -48,9 +49,10 @@ export function App() {
       <Header active={active} theme={theme} onToggleTheme={toggle} />
       <main id="conteudo" tabIndex={-1}>
         <Hero />
+        <Plans />
         <Projects />
-        <Services onRequest={requestInfo} />
         <Process />
+        <Services onRequest={requestInfo} />
         <About />
         {/* <Founder /> */}
         <Contact form={form} />

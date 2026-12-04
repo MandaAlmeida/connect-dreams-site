@@ -14,7 +14,7 @@ export function Founder() {
 
   return (
     <section id="sobre-mim" className="section container" aria-labelledby="sobre-mim-title">
-      <p className="kicker"><span>06</span><span>Sobre mim</span></p>
+      <p className="kicker"><span>07</span><span>Sobre mim</span></p>
       <div className="founder">
         <div className="founder__aside" ref={reveal} data-reveal>
           <div className="founder__photo">

@@ -12,7 +12,7 @@ export function Footer() {
           <div className="site-footer__brand">
             <p className="brand"><BrandMark />{CONFIG.companyName}</p>
             <p className="site-footer__about">
-              Desenvolvimento de software sob medida: sistemas web, APIs, aplicativos, integrações com IA e automação de processos.
+              Sites profissionais para pequenos negócios venderem mais pelo WhatsApp, a partir de R$ 500. Também desenvolvemos sistemas e aplicativos sob medida.
             </p>
           </div>
           <nav aria-label="Rodapé">
