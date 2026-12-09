@@ -45,14 +45,13 @@ export function Hero() {
         <span className="hero__dot" aria-hidden="true" /> Desenvolvimento Web e Sistemas Sob Medida
       </p>
       <h1 id="hero-title" className="hero__title rise rise-2">
-        <em>Venda mais e organize sua empresa</em> com sites e sistemas sob medida.
+        Transformamos ideias em soluções digitais que impulsionam <em>negócios.</em>
       </h1>
       <div className="hero__grid">
         <div className="hero__copy">
           <p className="hero__lede rise rise-3">
-            Coloque sua empresa no Google e profissionalize seu atendimento no WhatsApp com tecnologia rápida, moderna e
-            feita para o seu negócio crescer.{' '}
-            <strong>Planos a partir de R$ 500.</strong>
+            Partimos do problema real do seu negócio, não da tecnologia da moda. Entendemos o contexto, desenhamos a
+            arquitetura certa e construímos software que funciona, escala e continua fácil de evoluir.
           </p>
           <div className="hero__actions rise rise-4">
             <a href="#planos" className="btn btn-primary btn-lg">
