@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react';
-import { enabledServices, pad } from '../content';
+import { WA_MESSAGES, pad, waLink } from '../content';
 import { reveal, stagger } from '../hooks/useReveal';
 import { Icon } from './Icon';
 import './Hero.css';
 
 const LOG: [string, string][] = [
-  ['✓', 'lint ·················· ok'], ['✓', 'testes unitários ······ ok'], ['✓', 'testes de integração ·· ok'],
-  ['✓', 'build de produção ····· ok'], ['›', 'migração do banco ····· ok'], ['›', 'deploy · homologação ·· ok'],
-  ['✓', 'verificação de saúde ·· ok'], ['›', 'deploy · produção ····· ok'],
+  ['✓', 'botão do WhatsApp ······ ok'], ['✓', 'versão para celular ···· ok'], ['✓', 'aparece no Google ······ ok'],
+  ['✓', 'mapa da loja ··········· ok'], ['✓', 'formulário de orçamento  ok'], ['›', 'novo contato pelo site · +1'],
+  ['✓', 'site rápido ············ ok'], ['›', 'pedido de orçamento ···· +1'],
 ];
-const PIPE = ['Código', 'Testes', 'Build', 'Deploy'];
+const PIPE = ['Plano', 'Informações', 'Criação', 'No ar'];
+const HIGHLIGHTS = [
+  { icon: 'zap', title: 'Site no ar em até 7 dias' },
+  { icon: 'message', title: 'Orçamentos direto no WhatsApp' },
+  { icon: 'search', title: 'Sua empresa encontrada no Google' },
+  { icon: 'phone', title: 'Perfeito no celular' },
+] as const;
 
 function useTick(ms: number) {
   const [tick, setTick] = useState(0);
@@ -36,7 +42,7 @@ export function Hero() {
   return (
     <section id="inicio" className="hero container" aria-labelledby="hero-title">
       <p className="hero__eyebrow rise">
-        <span className="hero__dot" aria-hidden="true" /> Software sob medida
+        <span className="hero__dot" aria-hidden="true" /> Desenvolvimento Web e Sistemas Sob Medida
       </p>
       <h1 id="hero-title" className="hero__title rise rise-2">
         Transformamos ideias em soluções digitais que impulsionam <em>negócios.</em>
@@ -48,35 +54,32 @@ export function Hero() {
             arquitetura certa e construímos software que funciona, escala e continua fácil de evoluir.
           </p>
           <div className="hero__actions rise rise-4">
-            <a href="#contato" className="btn btn-primary btn-lg">
-              Vamos conversar <Icon name="arrowRight" size={18} className="btn-arrow" />
+            <a href="#planos" className="btn btn-primary btn-lg">
+              Ver Planos e Preços <Icon name="arrowRight" size={18} className="btn-arrow" />
             </a>
-            <a href="#projetos" className="btn btn-secondary btn-lg">Conheça nossos projetos</a>
+            <a href={waLink(WA_MESSAGES.geral)} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg">
+              <Icon name="message" size={18} /> Falar no WhatsApp
+              <span className="sr-only">(abre em nova aba)</span>
+            </a>
           </div>
         </div>
 
-        <figure className="terminal rise rise-3" aria-label="Ilustração do fluxo de entrega: código, testes, build e deploy">
+        <figure className="terminal rise rise-3" aria-label="Ilustração: cliente encontra o site e pede orçamento pelo WhatsApp">
           <div className="terminal__bar" aria-hidden="true">
             <span className="terminal__dots"><i /><i /><i /></span>
-            <span className="terminal__path">projeto / api</span>
-            <span className="terminal__branch"><Icon name="branch" size={13} /> main</span>
+            <span className="terminal__path">seunegocio.com.br</span>
+            <span className="terminal__branch"><Icon name="globe" size={13} /> no ar</span>
           </div>
           <div className="terminal__body" aria-hidden="true">
-            <pre className="terminal__code">
-              <span className="k">export async function</span> criarPedido(req) {'{'}
-              {'\n  '}<span className="c">// 1. valida a entrada</span>
-              {'\n  '}const dados = Pedido.parse(req.body)
-              {'\n  '}<span className="c">// 2. regra de negócio</span>
-              {'\n  '}const total = calcular(dados.itens)
-              {'\n  '}<span className="c">// 3. persiste e notifica</span>
-              {'\n  '}const pedido = await db.pedidos
-              {'\n    '}.create({'{'} ...dados, total {'}'})
-              {'\n  '}await fila.publicar(pedido)
-              {'\n  '}<span className="k">return</span> pedido
-              {'\n}'}
-            </pre>
+            <div className="chat">
+              <p className="chat__head"><Icon name="message" size={14} /> WhatsApp · novo contato</p>
+              <p className="chat__msg chat__msg--in">Olá! Encontrei vocês no Google. Fazem orçamento?</p>
+              <p className="chat__msg chat__msg--out">Fazemos sim! Me conta o que você precisa.</p>
+              <p className="chat__msg chat__msg--in">Vou mandar as fotos aqui mesmo.</p>
+              <p className="chat__typing"><i /><i /><i /></p>
+            </div>
             <div className="terminal__side">
-              <p className="terminal__pipe-head">Pipeline</p>
+              <p className="terminal__pipe-head">Seu site</p>
               <div className="terminal__progress"><span style={{ transform: `scaleX(${progress})` }} /></div>
               <ol className="terminal__pipe">
                 {PIPE.map((label, i) => {
@@ -85,7 +88,7 @@ export function Hero() {
                     <li key={label} className={'step step--' + state}>
                       <span className="step__dot">{state === 'done' && <Icon name="check" size={10} />}</span>
                       <span className="step__label">{label}</span>
-                      <span className="step__status">{state === 'done' ? 'ok' : state === 'running' ? 'rodando' : 'na fila'}</span>
+                      <span className="step__status">{state === 'done' ? 'ok' : state === 'running' ? 'agora' : 'a seguir'}</span>
                     </li>
                   );
                 })}
@@ -104,11 +107,11 @@ export function Hero() {
       </div>
 
       <ul className="hero__services">
-        {enabledServices.slice(0, 4).map((s, i) => (
-          <li key={s.title} ref={reveal} data-reveal style={stagger(i)}>
-            <a href="#servicos" className="hero-service">
-              <span className="hero-service__icon"><Icon name={s.icon} size={22} /></span>
-              <span className="hero-service__title">{s.title}</span>
+        {HIGHLIGHTS.map((h, i) => (
+          <li key={h.title} ref={reveal} data-reveal style={stagger(i)}>
+            <a href="#planos" className="hero-service">
+              <span className="hero-service__icon"><Icon name={h.icon} size={22} /></span>
+              <span className="hero-service__title">{h.title}</span>
               <span className="hero-service__num">{pad(i + 1)}</span>
             </a>
           </li>

@@ -111,7 +111,7 @@ export function ProjectDialog({ openId, onClose, onTalk }: Props) {
                   {project.gallery.length > 0
                     ? project.gallery.map((g) => (
                         <li key={g.src}>
-                          <a href={g.src} target="_blank" rel="noopener noreferrer" className="shot">
+                          <a href={g.src} target="_blank" rel="noopener noreferrer" className={'shot' + (g.portrait ? ' shot--portrait' : '')}>
                             <img src={g.src} alt={g.alt} loading="lazy" width={1600} />
                             <span className="sr-only">(abre a imagem em tamanho real em nova aba)</span>
                           </a>

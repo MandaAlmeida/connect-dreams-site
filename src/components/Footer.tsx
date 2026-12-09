@@ -12,7 +12,7 @@ export function Footer() {
           <div className="site-footer__brand">
             <p className="brand"><BrandMark />{CONFIG.companyName}</p>
             <p className="site-footer__about">
-              Desenvolvimento de software sob medida: sistemas web, APIs, aplicativos, integrações com IA e automação de processos.
+              Sites profissionais para pequenos negócios venderem mais pelo WhatsApp, a partir de R$ 500. Também desenvolvemos sistemas e aplicativos sob medida.
             </p>
           </div>
           <nav aria-label="Rodapé">
@@ -40,7 +40,10 @@ export function Footer() {
             </div>
           )}
         </div>
-        <div className="site-footer__legal">
+      </div>
+      {/* A linha ocupa a largura toda; o texto segue a mesma margem do resto da página. */}
+      <div className="site-footer__legal">
+        <div className="container site-footer__legal-inner">
           <span>© {new Date().getFullYear()} {CONFIG.companyName}. Todos os direitos reservados.</span>
           {CONFIG.privacyUrl && <a href={CONFIG.privacyUrl}>Política de privacidade</a>}
           <a href="#inicio" className="site-footer__top">Voltar ao topo ↑</a>

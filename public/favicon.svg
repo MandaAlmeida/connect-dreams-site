@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1500">
+  <!-- Logo Connect Dreams em tela quadrada; as cores acompanham o tema do navegador. -->
+  <style>
+    .d { fill: #C8331A }
+    .r { stroke: #000 }
+    @media (prefers-color-scheme: dark) {
+      .d { fill: #FF6B4A }
+      .r { stroke: #F1EEE9 }
+    }
+  </style>
+  <circle class="d" cx="500" cy="750" r="500"/>
+  <circle class="r" cx="1000" cy="750" r="435" fill="none" stroke-width="130"/>
+</svg>
