@@ -42,15 +42,16 @@ export function Hero() {
   return (
     <section id="inicio" className="hero container" aria-labelledby="hero-title">
       <p className="hero__eyebrow rise">
-        <span className="hero__dot" aria-hidden="true" /> Sites para pequenos negócios
+        <span className="hero__dot" aria-hidden="true" /> Desenvolvimento Web e Sistemas Sob Medida
       </p>
       <h1 id="hero-title" className="hero__title rise rise-2">
-        Sites profissionais para pequenos negócios venderem mais pelo <em>WhatsApp.</em>
+        <em>Venda mais e organize sua empresa</em> com sites e sistemas sob medida.
       </h1>
       <div className="hero__grid">
         <div className="hero__copy">
           <p className="hero__lede rise rise-3">
-            Coloque sua empresa no Google com um site rápido, moderno e pronto para gerar orçamentos em até 7 dias.{' '}
+            Coloque sua empresa no Google e profissionalize seu atendimento no WhatsApp com tecnologia rápida, moderna e
+            feita para o seu negócio crescer.{' '}
             <strong>Planos a partir de R$ 500.</strong>
           </p>
           <div className="hero__actions rise rise-4">

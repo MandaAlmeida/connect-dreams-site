@@ -78,6 +78,7 @@
   --space-12: 48px;
   --space-16: 64px;
   --gutter: clamp(20px, 5vw, 72px);
+  --band-inset: clamp(8px, 1.5vw, 20px); /* gap between a full-color band and the viewport edge */
   --section-y: clamp(80px, 11vw, 144px);
   --content-max: 1344px;
   --header-h: 84px;

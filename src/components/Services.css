@@ -1,5 +1,7 @@
 /* Dark rounded band, inset from the viewport edges */
-.band-wrap { padding-inline: clamp(8px, 1.5vw, 20px); }
+.band-wrap { padding-inline: var(--band-inset); }
+/* Discount the inset so band content lines up with every other section. */
+.band-wrap .container { max-width: calc(var(--content-max) - 2 * var(--band-inset)); padding-inline: calc(var(--gutter) - var(--band-inset)); }
 .band {
   position: relative;
   overflow: hidden;

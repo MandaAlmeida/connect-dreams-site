@@ -377,7 +377,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "galeria-de-arte",
-    published: true,
+    published: false, // oculto do site; volte para true para reexibir
     category: "Aplicações web",
     name: "Galeria de Arte: Mestres da Pintura",
     summary:

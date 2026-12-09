@@ -9,19 +9,20 @@
 
 .site-header__bar {
   display: flex; align-items: center; gap: var(--space-6);
-  /* At rest the pill's edges sit 8px outside the page content on both sides. */
-  max-width: calc(var(--content-max) - 2 * var(--gutter) + 16px);
+  /* At rest the logo and button line up with the page content; the pill gains padding on scroll. */
+  max-width: calc(var(--content-max) - 2 * var(--gutter));
   min-height: 60px;
   margin-inline: auto;
-  padding: 8px;
+  padding: 8px 0;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: transparent;
   transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out), max-width var(--dur-slow) var(--ease-out);
+    box-shadow var(--dur) var(--ease-out), max-width var(--dur-slow) var(--ease-out), padding var(--dur) var(--ease-out);
 }
 .site-header.is-scrolled .site-header__bar {
   max-width: 1040px;
+  padding-inline: 16px 8px;
   border-color: var(--hairline);
   background: color-mix(in srgb, var(--card) 78%, transparent);
   backdrop-filter: saturate(1.6) blur(16px);
@@ -32,7 +33,6 @@
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
   margin-right: auto;
-  padding-left: 8px;
   font-size: var(--text-md);
   font-weight: var(--weight-display);
   letter-spacing: -0.02em;
