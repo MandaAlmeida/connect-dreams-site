@@ -4,6 +4,9 @@ import '@fontsource-variable/archivo';
 import './styles/tokens.css';
 import './styles/base.css';
 import { App } from './App';
+import { trackWhatsAppClicks } from './analytics';
+
+trackWhatsAppClicks();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
