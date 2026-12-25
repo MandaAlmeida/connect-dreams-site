@@ -45,7 +45,13 @@
 }
 .hero__lede strong { color: var(--text); font-weight: var(--weight-strong); }
 .hero__lede { max-width: 48ch; font-size: var(--text-md); line-height: var(--leading-body); color: var(--text-muted); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.hero__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-3); margin-top: var(--space-6); }
+.hero__price strong { font-size: var(--text-xl); font-weight: var(--weight-display); letter-spacing: -0.03em; }
+.hero__price span { font-size: var(--text-sm); color: var(--text-muted); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.hero__actions .btn-lg { padding-inline: var(--space-6); }
+/* Phones: stacked, full-width buttons */
+@media (max-width: 600px) { .hero__actions { flex-direction: column; } .hero__actions .btn { width: 100%; } }
 
 /* Terminal window: the page's signature element */
 .terminal {
@@ -154,7 +160,7 @@
 /* Service strip */
 .hero__services {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
   margin-top: clamp(56px, 8vw, 96px);
 }
@@ -167,8 +173,6 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   background: var(--card);
-  text-decoration: none;
-  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
 }
 .hero-service__icon {
   display: grid; place-items: center;
@@ -177,8 +181,14 @@
   transition: transform var(--dur) var(--ease-spring), background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
 }
 .hero-service__title { font-size: var(--text-md); font-weight: var(--weight-display); line-height: 1.2; letter-spacing: -0.015em; }
-.hero-service__num { position: absolute; top: var(--space-5); right: var(--space-5); font-size: var(--text-xs); color: var(--text-subtle); font-variant-numeric: tabular-nums; }
-@media (hover: hover) {
-  .hero-service:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: transparent; }
-  .hero-service:hover .hero-service__icon { transform: scale(1.08) rotate(-6deg); background: var(--accent); color: var(--accent-contrast); }
+@media (max-width: 960px) { .hero__services { grid-template-columns: 1fr 1fr; } }
+/* Phones: 2 x 2 grid, as in the reference layout */
+@media (max-width: 600px) {
+  /* Benefit cards follow the buttons directly; the illustration is hidden on phones. */
+  .hero .terminal { display: none; }
+  .hero__services { margin-top: var(--space-6); }
+  .hero__services { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  .hero-service { gap: var(--space-4); padding: var(--space-4); }
+  .hero-service__icon { width: 36px; height: 36px; }
+  .hero-service__title { font-size: var(--text-sm); }
 }

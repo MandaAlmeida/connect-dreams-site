@@ -11,12 +11,15 @@ import { Footer } from './components/Footer';
 // o <Founder /> abaixo e o item 'sobre-mim' do NAV em content.ts.
 // import { Founder } from './components/Founder';
 import { Header } from './components/Header';
+import { Campaign } from './components/Campaign';
+import { Faq } from './components/Faq';
 import { Hero } from './components/Hero';
 import { Plans } from './components/Plans';
 import { Process } from './components/Process';
 import { ProjectDialog } from './components/ProjectDialog';
 import { Projects } from './components/Projects';
 import { Services } from './components/Services';
+import { Testimonials } from './components/Testimonials';
 
 const SECTION_IDS = NAV.map((n) => n.id);
 
@@ -49,12 +52,15 @@ export function App() {
       <Header active={active} theme={theme} onToggleTheme={toggle} />
       <main id="conteudo" tabIndex={-1}>
         <Hero />
+        <Campaign />
         <Plans />
         <Projects />
+        <Testimonials />
         <Process />
         <Services onRequest={requestInfo} />
         <About />
         {/* <Founder /> */}
+        <Faq />
         <Contact form={form} />
       </main>
       <Footer />

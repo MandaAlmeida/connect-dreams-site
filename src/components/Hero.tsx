@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { WA_MESSAGES, pad, waLink } from '../content';
 import { reveal, stagger } from '../hooks/useReveal';
 import { Icon } from './Icon';
 import './Hero.css';
@@ -11,10 +10,10 @@ const LOG: [string, string][] = [
 ];
 const PIPE = ['Plano', 'Informações', 'Criação', 'No ar'];
 const HIGHLIGHTS = [
-  { icon: 'zap', title: 'Site no ar em até 7 dias' },
-  { icon: 'message', title: 'Orçamentos direto no WhatsApp' },
-  { icon: 'search', title: 'Sua empresa encontrada no Google' },
-  { icon: 'phone', title: 'Perfeito no celular' },
+  { icon: 'zap', title: 'Entrega a partir de 5 dias úteis' },
+  { icon: 'phone', title: 'Adaptado para celular' },
+  { icon: 'message', title: 'Integração com WhatsApp' },
+  { icon: 'mapPin', title: 'Atendimento personalizado' },
 ] as const;
 
 function useTick(ms: number) {
@@ -42,25 +41,26 @@ export function Hero() {
   return (
     <section id="inicio" className="hero container" aria-labelledby="hero-title">
       <p className="hero__eyebrow rise">
-        <span className="hero__dot" aria-hidden="true" /> Desenvolvimento Web e Sistemas Sob Medida
+        <span className="hero__dot" aria-hidden="true" /> Criação de sites em Sete Lagoas e região
       </p>
       <h1 id="hero-title" className="hero__title rise rise-2">
-        Transformamos ideias em soluções digitais que impulsionam <em>negócios.</em>
+        Seu negócio merece ser encontrado, <em>lembrado e escolhido.</em>
       </h1>
       <div className="hero__grid">
         <div className="hero__copy">
           <p className="hero__lede rise rise-3">
-            Partimos do problema real do seu negócio, não da tecnologia da moda. Entendemos o contexto, desenhamos a
-            arquitetura certa e construímos software que funciona, escala e continua fácil de evoluir.
+            Criamos sites profissionais que valorizam sua empresa, apresentam seus serviços e transformam visitantes em
+            oportunidades de negócio pelo WhatsApp.
+          </p>
+          <p className="hero__price rise rise-3">
+            <strong>A partir de R$ 500</strong>
+            <span>Pagamento único pelo desenvolvimento</span>
           </p>
           <div className="hero__actions rise rise-4">
             <a href="#planos" className="btn btn-primary btn-lg">
-              Ver Planos e Preços <Icon name="arrowRight" size={18} className="btn-arrow" />
+              Quero meu site profissional <Icon name="arrowRight" size={18} className="btn-arrow" />
             </a>
-            <a href={waLink(WA_MESSAGES.geral)} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-lg">
-              <Icon name="message" size={18} /> Falar no WhatsApp
-              <span className="sr-only">(abre em nova aba)</span>
-            </a>
+            <a href="#projetos" className="btn btn-secondary btn-lg">Conhecer nossos projetos</a>
           </div>
         </div>
 
@@ -109,11 +109,10 @@ export function Hero() {
       <ul className="hero__services">
         {HIGHLIGHTS.map((h, i) => (
           <li key={h.title} ref={reveal} data-reveal style={stagger(i)}>
-            <a href="#planos" className="hero-service">
+            <div className="hero-service">
               <span className="hero-service__icon"><Icon name={h.icon} size={22} /></span>
               <span className="hero-service__title">{h.title}</span>
-              <span className="hero-service__num">{pad(i + 1)}</span>
-            </a>
+            </div>
           </li>
         ))}
       </ul>
