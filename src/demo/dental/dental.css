@@ -424,3 +424,8 @@
   .ofile__head { grid-template-columns: auto minmax(0, 1fr); } .ofile__head > .obadge { grid-column: 1 / -1; justify-self: start; } .ofile__head .oavatar { width: 60px !important; height: 60px !important; }
   .obars li { grid-template-columns: 110px minmax(0, 1fr) 20px; }
 }
+.osearch { min-width: 0; } .osearch input:placeholder-shown { text-overflow: ellipsis; }
+@media (max-width: 720px) {
+  .obar { position: relative; } .obar__right { flex: none; } .obell { position: static; } .obell .oicon { position: relative; }
+  .opop--right { top: calc(100% - 6px); left: 14px; right: 14px; width: auto; }
+}

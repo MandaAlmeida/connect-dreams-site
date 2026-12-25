@@ -514,6 +514,8 @@
   .rresrow { grid-template-columns: 56px minmax(0, 1fr) auto; }
   .rresrow .drow__actions { grid-column: 2 / -1; }
 }
+/* Celular: o menu logo abaixo já tem "Reservas"; no topo fica só a logo e o carrinho. */
+@media (max-width: 480px) { .rhead__inner { flex-wrap: wrap; } .rhead__actions .rbtn--gold { display: none; } .rnav { justify-content: space-between; gap: 12px; } .rnav a:nth-child(n + 5) { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .rsheet, .rsheet__panel, .rtoast { animation: none !important; }
   .rdish, .rdish__media img { transition: none; }
