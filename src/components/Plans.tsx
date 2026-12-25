@@ -1,4 +1,4 @@
-import { PLANS, PLANS_NOTE, waLink } from '../content';
+import { PLAN_TERMS, PLANS, waLink } from '../content';
 import { reveal, stagger } from '../hooks/useReveal';
 import { Icon } from './Icon';
 import { SectionHead } from './SectionHead';
@@ -12,7 +12,7 @@ export function Plans() {
         kicker="Planos e preços"
         titleId="planos-title"
         title="Escolha o plano e coloque sua empresa no ar."
-        lede="Preço fechado, sem surpresa. Você fala direto com a gente pelo WhatsApp e já sabe quanto vai investir."
+        lede="Preço fechado, sem surpresa. Você fala direto com a gente pelo WhatsApp e já sabe quanto vai investir. As condições estão logo abaixo dos planos."
       />
 
       <ul className="plan-grid">
@@ -54,7 +54,14 @@ export function Plans() {
         ))}
       </ul>
 
-      <p className="plans__note">{PLANS_NOTE}</p>
+      <dl className="plan-terms" ref={reveal} data-reveal>
+        {PLAN_TERMS.map((t) => (
+          <div key={t.title}>
+            <dt>{t.title}</dt>
+            <dd>{t.text}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

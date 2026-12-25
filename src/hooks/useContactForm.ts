@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import { useCallback, useState, type FormEvent } from 'react';
 import { CONFIG } from '../content';
 
@@ -102,6 +103,7 @@ export function useContactForm() {
       }
       reset();
       setStatus('success');
+      track('generate_lead', { method: 'formulario', location: 'contato', label: values.type || 'Formulário detalhado' });
     } catch (err) {
       const e = err as Error;
       setStatus('error');

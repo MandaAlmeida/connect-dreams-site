@@ -81,3 +81,13 @@
 .carousel__dot::before { content: ""; position: absolute; inset: -12px -4px; }
 .carousel__dot.is-active { width: 32px; background: var(--accent); }
 .carousel__arrows { display: flex; gap: var(--space-2); }
+
+/* Celular: contador, bolinhas e setas cabem na largura do card. */
+@media (max-width: 480px) {
+  .carousel__controls { gap: var(--space-3); padding-inline: var(--space-5); }
+  .carousel__count { min-width: 0; white-space: nowrap; }
+  .carousel__dots { min-width: 0; justify-content: center; }
+  .carousel__dot.is-active { width: 22px; }
+  .carousel__arrows { flex: none; gap: 6px; }
+  .carousel__arrows .btn-icon { width: 40px; min-height: 40px; }
+}

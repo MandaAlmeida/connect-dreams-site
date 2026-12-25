@@ -1,4 +1,4 @@
-import { CONFIG, enabledServices, pad } from '../content';
+import { enabledServices, pad } from '../content';
 import { reveal, stagger } from '../hooks/useReveal';
 import { Icon } from './Icon';
 import { SectionHead } from './SectionHead';
@@ -41,9 +41,6 @@ export function Services({ onRequest }: Props) {
               </li>
             ))}
           </ul>
-          {CONFIG.showDemoLabels && (
-            <p className="config-hint">Configuração: ative ou desative cada serviço em SERVICES (campo enabled) conforme a atuação real da empresa.</p>
-          )}
         </div>
       </div>
     </section>

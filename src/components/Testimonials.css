@@ -1,0 +1,10 @@
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-4); }
+.testimonials > li { display: flex; }
+.testimonial {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6);
+  width: 100%; margin: 0; padding: var(--space-6);
+  border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--card);
+}
+.testimonial blockquote { margin: 0; font-size: var(--text-md); line-height: 1.55; }
+.testimonial figcaption { display: flex; flex-direction: column; font-size: var(--text-sm); }
+.testimonial figcaption span { color: var(--text-muted); }

@@ -1,0 +1,43 @@
+.campaign-wrap { padding-top: clamp(40px, 6vw, 72px); }
+.campaign {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4.5vw, 56px);
+  border-radius: var(--radius-xl);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  isolation: isolate;
+}
+/* Two overlapping rings: the brand mark, as decoration */
+.campaign::before, .campaign::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%;
+  width: min(420px, 70vw); aspect-ratio: 1; top: 50%;
+}
+.campaign::before { right: 8%; transform: translateY(-50%); background: color-mix(in srgb, var(--accent-contrast) 9%, transparent); }
+.campaign::after { right: -6%; transform: translateY(-50%); border: 2px solid color-mix(in srgb, var(--accent-contrast) 24%, transparent); }
+
+.campaign__kicker {
+  font-size: var(--text-xs); font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label); text-transform: uppercase;
+  opacity: 0.85;
+}
+.campaign__title {
+  max-width: 22ch; margin-top: var(--space-4);
+  font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -0.035em;
+}
+.campaign__text { max-width: 52ch; margin-top: var(--space-5); font-size: var(--text-md); line-height: 1.6; opacity: 0.88; }
+
+.campaign__foot {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6);
+  margin-top: var(--space-8); padding-top: var(--space-6);
+  border-top: 1px solid color-mix(in srgb, var(--accent-contrast) 22%, transparent);
+}
+.campaign__price { display: flex; flex-direction: column; gap: var(--space-1); }
+.campaign__price span { font-size: var(--text-xs); font-weight: var(--weight-strong); letter-spacing: var(--tracking-label); text-transform: uppercase; opacity: 0.85; }
+.campaign__price strong { font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); font-weight: var(--weight-display); line-height: 1; letter-spacing: -0.045em; }
+
+/* Dark pill on the accent: readable in both themes */
+.campaign__cta { --btn-bg: #161412; --btn-fg: #f3efe9; white-space: normal; }
+.campaign__cta:hover:not(:disabled) { --btn-bg: #000; }
+.campaign :focus-visible { outline-color: var(--accent-contrast); }
+@media (max-width: 600px) { .campaign__cta { width: 100%; } .campaign::before, .campaign::after { display: none; } }

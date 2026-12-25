@@ -6,7 +6,7 @@ import type { IconName } from "./components/Icon";
 export const CONFIG = {
   companyName: "Connect Dreams",
   // Mostra selos "Demo" / "Provisório" e avisos de configuração.
-  showDemoLabels: true,
+  showDemoLabels: false,
   // Endpoint que recebe POST JSON do formulário: a Edge Function `contact` do Supabase,
   // definida em VITE_CONTACT_ENDPOINT (.env.local). Vazio = valida, mas NÃO envia e avisa.
   form: { endpoint: import.meta.env.VITE_CONTACT_ENDPOINT ?? "" },
@@ -73,6 +73,7 @@ export const WA_MESSAGES = {
   expresso: "Olá! Vim pelo site da Connect Dreams e quero contratar o Site Expresso (R$ 500).",
   profissional: "Olá! Vim pelo site da Connect Dreams e quero contratar o Site Profissional (R$ 1.000).",
   sobMedida: "Olá! Vim pelo site da Connect Dreams e gostaria de um orçamento para um projeto sob medida.",
+  campanha: "Olá! Vim pelo site da Connect Dreams e quero conectar meu negócio a 2027 (campanha Conecte-se a 2027).",
 };
 
 /* ---------- Planos e preços ---------- */
@@ -95,8 +96,8 @@ export const PLANS: Plan[] = [
     id: "expresso",
     name: "Site Expresso",
     price: "R$ 500",
-    priceNote: "pagamento único",
-    ideal: "Ideal para começar rápido no Google.",
+    priceNote: "Pagamento único",
+    ideal: "Ideal para pequenos negócios que querem começar sua presença digital.",
     includes: [
       "Página única (One-Page)",
       "Apresentação da empresa e dos serviços",
@@ -104,26 +105,26 @@ export const PLANS: Plan[] = [
       "Mapa de localização",
       "Design adaptado para celular",
     ],
-    deadline: "Entrega em até 3 dias úteis",
-    cta: "Contratar Site Expresso",
+    deadline: "Entrega em até 5 dias úteis",
+    cta: "Quero começar",
     message: WA_MESSAGES.expresso,
   },
   {
     id: "profissional",
     name: "Site Profissional",
     price: "R$ 1.000",
-    priceNote: "pagamento único",
+    priceNote: "Pagamento único",
     badge: "Mais escolhido",
     featured: true,
-    ideal: "Ideal para empresas que querem passar máxima autoridade.",
+    ideal: "Ideal para empresas que desejam fortalecer sua marca e conquistar novas oportunidades.",
     includes: [
       "Até 4 páginas (Início, Sobre, Serviços/Produtos, Contato)",
       "Botões de WhatsApp estratégicos",
       "Formulário de orçamento",
       "SEO local otimizado para o Google",
     ],
-    deadline: "Entrega em até 7 dias úteis",
-    cta: "Contratar Site Profissional",
+    deadline: "Entrega a partir de 10 dias úteis, conforme o tamanho do site",
+    cta: "Quero meu site",
     message: WA_MESSAGES.profissional,
   },
   {
@@ -143,8 +144,64 @@ export const PLANS: Plan[] = [
   },
 ];
 
-export const PLANS_NOTE =
-  "Planos opcionais de hospedagem, domínio e manutenção mensal a partir de R$ 79/mês.";
+/* Condições comerciais, exibidas abaixo dos planos. Confirmadas pela Amanda em 24/12/2026. */
+export const PLAN_TERMS: { title: string; text: string }[] = [
+  { title: "Pagamento", text: "Pix, cartão de crédito em até 5x ou entrada + restante na entrega." },
+  { title: "Domínio", text: "Pago à parte, direto no Registro.br (cerca de R$ 40/ano). Nós configuramos tudo." },
+  {
+    title: "Hospedagem e suporte",
+    text: "Opcional, R$ 79/mês: hospedagem, suporte e alterações. Sem o plano, o site fica no ar em hospedagem básica gratuita, sem ajustes nem suporte.",
+  },
+  { title: "Ajustes", text: "3 rodadas de ajustes inclusas antes da entrega." },
+  { title: "Prazo", text: "Contado a partir do recebimento das informações e materiais (logo, fotos, textos)." },
+];
+
+/* ---------- Campanha temporária (desligue com enabled: false) ---------- */
+export const CAMPAIGN = {
+  enabled: true,
+  kicker: "Connect Dreams — Conecte-se a 2027",
+  title: "O próximo ano merece mais do que novos planos. Merece novas conexões.",
+  text: "Dê o primeiro passo para transformar sua presença digital e abrir as portas para novas oportunidades.",
+  priceLabel: "Sites profissionais a partir de",
+  price: "R$ 500",
+  cta: "Quero conectar meu negócio a 2027",
+  message: WA_MESSAGES.campanha,
+};
+
+/* ---------- Perguntas frequentes (antes do contato) ---------- */
+export const FAQ: { q: string; a: string }[] = [
+  {
+    q: "Preciso pagar mensalidade pelo site?",
+    a: "Não. O desenvolvimento tem pagamento único. O plano de hospedagem e suporte (R$ 79/mês) é opcional: sem ele, o site fica no ar em uma hospedagem básica gratuita, sem ajustes nem suporte. O domínio (.com.br) é pago à parte, direto no Registro.br.",
+  },
+  {
+    q: "Quais são as formas de pagamento?",
+    a: "Pix, cartão de crédito em até 5x ou entrada + restante na entrega.",
+  },
+  {
+    q: "Em quanto tempo meu site ficará pronto?",
+    a: "O Site Expresso fica pronto em até 5 dias úteis. O Site Profissional leva a partir de 10 dias úteis: o prazo final depende do número de páginas, dos recursos e do conteúdo, e é combinado com você no orçamento. Projetos maiores, como lojas e sistemas, ganham um cronograma próprio. Os prazos contam a partir do recebimento das suas informações (logo, fotos, serviços e endereço).",
+  },
+  {
+    q: "Preciso ter conhecimento de tecnologia?",
+    a: "Não. Você só envia as informações do seu negócio. Nós desenvolvemos, configuramos e publicamos tudo, e entregamos o site pronto para receber clientes.",
+  },
+  {
+    q: "Meu site funcionará no celular?",
+    a: "Sim. Todos os sites são feitos para funcionar bem no celular, no tablet e no computador.",
+  },
+  {
+    q: "Meu site aparecerá no Google?",
+    a: "Sim, o site é preparado para ser encontrado no Google, e o Site Profissional inclui SEO local para buscas na sua região. A posição nos resultados depende do Google e da concorrência, por isso não prometemos o primeiro lugar.",
+  },
+  {
+    q: "Posso solicitar alterações depois da entrega?",
+    a: "Sim. Antes da entrega, 3 rodadas de ajustes já estão inclusas. Depois, as alterações são feitas pelo plano de hospedagem e suporte.",
+  },
+];
+
+/* ---------- Depoimentos: só aparecem quando houver pelo menos um (use textos reais, com autorização) ---------- */
+export const TESTIMONIALS: { quote: string; name: string; company: string }[] = [];
 
 /* ---------- Portfólio: carrossel de sites em destaque (notebook + celular) ---------- */
 export type Featured = {
@@ -231,11 +288,11 @@ export const PROJECTS: Project[] = [
     category: "Sistemas empresariais",
     name: "Gestão para escritórios de contabilidade",
     summary:
-      "CRM e ERP web que reúne clientes, mensalidades, serviços, certificados digitais, renovações e Sintegra em um só painel.",
+      "Sistema de gestão que reúne clientes, mensalidades, serviços, certificados digitais, renovações e Sintegra em um só painel.",
     problem:
       "Escritórios de contabilidade acompanham clientes, cobranças, certificados digitais e obrigações fiscais em controles separados, e os vencimentos acabam passando sem aviso.",
     solution:
-      "Sistema web com dashboards de clientes e financeiro, contas a pagar e receber, serviços com NF-e e NFC-e, despesas fixas, controle de validade de certificados e renovações, prazos do Sintegra, anotações e calendário de tarefas. Notificações automáticas de vencimento (inclusive push no navegador) e relatórios em PDF e Excel. Login com recuperação de senha, tema claro e escuro.",
+      "Sistema com painéis de clientes e financeiro, contas a pagar e receber, serviços com NF-e e NFC-e, despesas fixas, controle de validade de certificados e renovações, prazos do Sintegra, anotações e calendário de tarefas. Notificações automáticas de vencimento (inclusive no navegador) e relatórios em PDF e Excel. Login com recuperação de senha, tema claro e escuro.",
     stack: [
       "React",
       "TypeScript",
@@ -246,35 +303,35 @@ export const PROJECTS: Project[] = [
     ],
     demoUrl: "https://gestao-contabil-crm.vercel.app/",
     repoUrl: "https://github.com/MandaAlmeida/gestao-contabil-crm",
-    cover: asset(GTS + "dashboard-clientes.jpg"),
+    cover: asset(GTS + "capa.jpg"),
     gallery: [
       {
         src: asset(GTS + "dashboard-financeiro.jpg"),
-        alt: "Dashboard financeiro com total de entradas, saídas, saldo, recebimentos por tipo e pendências em atraso",
+        alt: "Visão financeira do mês com entradas, saídas, saldo, valores a receber e detalhamento por origem",
       },
       {
         src: asset(GTS + "clientes.jpg"),
-        alt: "Lista de clientes com busca, filtros por responsável e data de cadastro, tipo fiscal ou gerencial e ações",
+        alt: "Lista de clientes com busca, filtros, tipo fiscal ou gerencial, contato e pendências de cada um",
       },
       {
         src: asset(GTS + "financeiro.jpg"),
-        alt: "Tela financeiro com resumo de recebidas e vencidas, filtros e cobranças com status pendente ou pago",
+        alt: "Mensalidades com totais recebidos, a receber e vencidos, filtros e botão para dar baixa em cada cobrança",
       },
       {
         src: asset(GTS + "servicos.jpg"),
-        alt: "Tela de serviços com valores a receber, vencimentos e campos para anexar NF-e e NFC-e",
+        alt: "Serviços avulsos com valores a receber, vencimentos e campos para anexar NF-e e NFC-e",
       },
       {
         src: asset(GTS + "despesas.jpg"),
-        alt: "Histórico de despesas com totais pagos e vencidos, despesas fixas e status de pagamento",
+        alt: "Despesas do escritório com totais pagos, a pagar e vencidos, despesas fixas e status de pagamento",
       },
       {
         src: asset(GTS + "certificados.jpg"),
-        alt: "Lista de certificados digitais A1 e A3 por cliente, com vencimento e status",
+        alt: "Certificados digitais A1 e A3 por cliente, com vencimento, prazo restante e status",
       },
       {
         src: asset(GTS + "renovacao.jpg"),
-        alt: "Renovações de serviços com totais por status, resumo do mês e exportação em PDF e Excel",
+        alt: "Quadro de renovações com colunas por status, de pendente a renovado, e totais de cada etapa",
       },
       {
         src: asset(GTS + "sintegra.jpg"),
@@ -282,15 +339,15 @@ export const PROJECTS: Project[] = [
       },
       {
         src: asset(GTS + "anotacoes.jpg"),
-        alt: "Quadro de anotações em cartões coloridos",
+        alt: "Anotações com lista lateral, busca e editor de texto com salvamento automático",
       },
       {
         src: asset(GTS + "calendario.jpg"),
-        alt: "Calendário de tarefas com a agenda do dia, horário, categoria e cliente vinculado",
+        alt: "Calendário do mês com tarefas e vencimentos, agenda do dia e próximos 7 dias",
       },
       {
         src: asset(GTS + "configuracoes.jpg"),
-        alt: "Configurações do perfil do usuário e preferências de notificação por e-mail",
+        alt: "Configurações com abas de perfil, preferências, notificações e segurança",
       },
     ],
   },
@@ -300,11 +357,11 @@ export const PROJECTS: Project[] = [
     category: "Aplicações web",
     name: "Site da Gold Tech Sistemas",
     summary:
-      "Landing page institucional de um ERP para varejo de Sete Lagoas, feita para apresentar o sistema e gerar pedidos de demonstração.",
+      "Site de apresentação de um sistema de gestão para o varejo de Sete Lagoas, feito para gerar pedidos de demonstração.",
     problem:
-      "A Gold Tech precisava de uma presença digital que mostrasse de forma clara o que o ERP faz, para quais segmentos serve e por que confiar nele, e que transformasse visitas em contatos comerciais.",
+      "A Gold Tech precisava de uma presença digital que mostrasse de forma clara o que o sistema faz, para quais segmentos serve e por que confiar nele, e que transformasse visitas em contatos comerciais.",
     solution:
-      "Página única com contadores de resultados, história da empresa, carrossel de segmentos atendidos, grade com os nove módulos do ERP, telas reais do sistema, depoimentos de clientes, FAQ em acordeão e formulário de contato integrado ao Formspree, além de WhatsApp flutuante. HTML, CSS e JavaScript puros, sem build, responsivo do celular ao desktop.",
+      "Página única com contadores de resultados, história da empresa, carrossel de segmentos atendidos, os nove módulos do sistema, telas reais, depoimentos de clientes, perguntas frequentes e formulário de contato, além de botão flutuante de WhatsApp. Leve e adaptado do celular ao computador.",
     stack: ["HTML", "CSS", "JavaScript", "Formspree", "Vercel"],
     demoUrl: "https://goldtechsistemas.vercel.app/",
     demoLabel: "Ver site",
@@ -347,7 +404,7 @@ export const PROJECTS: Project[] = [
     problem:
       "Quem procura peças pela internet precisa descobrir rápido se a loja tem o que o carro precisa, se as marcas são confiáveis, onde ela fica e como pedir um orçamento sem perder tempo.",
     solution:
-      "Site leve e responsivo com hero na fachada da loja, categorias de produtos que abrem o orçamento já direcionado no WhatsApp, vitrine de marcas, seção institucional com o estoque, avaliações do Google, mapa com rota até a loja e botão flutuante de contato. Publicado em domínio próprio, com Google Tag Manager para medir os contatos.",
+      "Site leve e adaptado para celular, com a fachada da loja logo na abertura, categorias de produtos que abrem o orçamento já direcionado no WhatsApp, vitrine de marcas, seção institucional com o estoque, avaliações do Google, mapa com rota até a loja e botão flutuante de contato. Publicado em domínio próprio, com medição dos contatos recebidos.",
     stack: [
       "HTML",
       "CSS",
@@ -423,22 +480,22 @@ export const SERVICES: Service[] = [
     icon: "code",
     title: "Sistemas web",
     description:
-      "Aplicações web completas, do front-end ao banco de dados, pensadas para quem vai usá-las todos os dias.",
+      "Sistemas completos, da tela que sua equipe usa até os dados guardados com segurança, pensados para o dia a dia.",
     benefits: [
       "Interfaces rápidas e acessíveis",
-      "Arquitetura preparada para crescer",
-      "Código documentado e testável",
+      "Preparado para crescer com a empresa",
+      "Fácil de manter e evoluir",
     ],
   },
   {
     enabled: true,
     icon: "layers",
-    title: "Desenvolvimento fullstack",
+    title: "Projeto completo, ponta a ponta",
     description:
-      "Um mesmo time cuidando da interface, das regras de negócio e da infraestrutura, com menos ruído entre as partes.",
+      "Uma única equipe cuida de tudo: do visual às regras do seu negócio e à publicação, sem você precisar coordenar vários fornecedores.",
     benefits: [
-      "Decisões técnicas consistentes",
-      "Entregas incrementais",
+      "Um único ponto de contato",
+      "Entregas em etapas",
       "Menos dependência de terceiros",
     ],
   },
@@ -545,45 +602,41 @@ export const STEPS: {
   },
   {
     icon: "rocket",
-    title: "Site no ar em até 7 dias",
-    text: "Nós desenvolvemos, configuramos tudo e entregamos pronto para receber clientes.",
+    title: "Site no ar a partir de 5 dias úteis",
+    text: "Nós desenvolvemos, configuramos tudo e entregamos pronto para receber clientes, no prazo combinado para o seu projeto.",
   },
 ];
 
-// placeholder: true = texto provisório a ser substituído. draft: true = sugestão para revisar.
-export const ABOUT: {
-  title: string;
-  placeholder?: boolean;
-  draft?: boolean;
-  text: string;
-}[] = [
+/* Seção "Sobre nós": apresentação da fundadora + três cards curtos. */
+export const ABOUT_INTRO = {
+  title: "Tecnologia feita por pessoas, para pessoas.",
+  name: "Amanda Almeida",
+  role: "Desenvolvedora Full Stack e fundadora da Connect Dreams",
+  // Foto profissional em public/ (ex.: asset("amanda.jpg")). Vazio = iniciais.
+  photo: "",
+  paragraphs: [
+    "Olá, sou Amanda Almeida, desenvolvedora Full Stack e fundadora da Connect Dreams.",
+    "A Connect Dreams nasceu em Sete Lagoas com um propósito: tornar a tecnologia mais acessível para empresas que desejam crescer, conquistar novos clientes e simplificar seus processos.",
+    "Acredito que cada negócio tem uma história, necessidades e sonhos diferentes. Por isso, desenvolvemos soluções personalizadas, com atendimento próximo, transparência e compromisso em cada etapa.",
+    "Mais do que criar sites e sistemas, queremos conectar seu negócio a novas possibilidades.",
+  ],
+};
+
+export const ABOUT: { icon: IconName; title: string; text: string }[] = [
   {
-    title: "Nossa história",
-    text: "A Connect Dreams nasceu em 2025, em Sete Lagoas (MG), fundada por Amanda Almeida. Nosso primeiro desafio foi ajudar a Gold Tech Sistemas a organizar a gestão de clientes: saímos das planilhas de Excel e criamos um sistema de gestão completo, feito sob medida para o jeito deles de trabalhar.",
-  },
-  {
-    title: "Como surgiu a ideia",
-    text: "A Connect Dreams surgiu do sonho de melhorar o dia a dia das pessoas no trabalho. Vimos que muitas empresas perdiam tempo com processos manuais e tinham dificuldade de entrar no mercado digital, e decidimos ajudar a mudar isso.",
-  },
-  {
-    title: "Propósito e missão",
-    text: "Conectar seus sonhos ao mundo. Transformamos ideias em soluções digitais que simplificam processos, colocam empresas no mercado digital e impulsionam o crescimento dos negócios.",
-  },
-  {
-    title: "Visão de futuro",
-    text: "Ser referência em soluções digitais sob medida em Minas Gerais e além, reconhecida por ajudar pequenas e médias empresas a crescer com tecnologia feita do jeito delas.",
-  },
-  {
+    icon: "compass",
     title: "Valores",
-    text: "Proximidade com o cliente, soluções feitas sob medida, transparência nas decisões, responsabilidade com o que entregamos e compromisso com a evolução de cada negócio.",
+    text: "Proximidade com o cliente, transparência nas decisões e responsabilidade com o que entregamos.",
   },
   {
+    icon: "sparkles",
     title: "Diferenciais",
-    text: "Não entregamos sistemas prontos e genéricos: cada solução é construída a partir da forma como sua empresa já trabalha. Acompanhamos de perto, desde a ideia até o sistema funcionando, com atendimento próximo e direto.",
+    text: "Nada de modelo pronto e genérico: cada solução parte da forma como sua empresa já trabalha.",
   },
   {
-    title: "Nosso compromisso",
-    text: "Qualidade de código, segurança dos dados, desempenho em produção e inovação com propósito, não como enfeite.",
+    icon: "checks",
+    title: "Compromisso",
+    text: "Acompanhamos de perto, da ideia ao site no ar, com atendimento direto e sem intermediários.",
   },
 ];
 

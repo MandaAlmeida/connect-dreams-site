@@ -83,9 +83,18 @@
 .plan--featured .plan__cta { --btn-bg: var(--ink-accent); --btn-fg: var(--ink-bg); }
 .plan--featured .plan__cta:hover:not(:disabled) { --btn-bg: var(--ink-text); }
 
-.plans__note {
-  margin-top: var(--space-8);
-  text-align: center;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+/* Commercial terms under the plans */
+.plan-terms {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: var(--space-8) 0 0; padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
+/* 5 items: one row on wide screens; 3 + 2 (each row filled) on medium; stacked on phones */
+.plan-terms > div { grid-column: span 2; }
+@media (min-width: 1100px) { .plan-terms { grid-template-columns: repeat(5, minmax(0, 1fr)); } .plan-terms > div { grid-column: auto; } }
+@media (max-width: 1099px) { .plan-terms > div:nth-child(n + 4) { grid-column: span 3; } }
+@media (max-width: 640px) { .plan-terms { grid-template-columns: 1fr; } .plan-terms > div, .plan-terms > div:nth-child(n + 4) { grid-column: auto; } }
+.plan-terms dt { font-size: var(--text-xs); font-weight: var(--weight-strong); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-ink); }
+.plan-terms dd { margin: var(--space-1) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--text-muted); }

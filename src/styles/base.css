@@ -91,7 +91,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
-.kicker > span:first-child {
+.kicker > span:first-child:not(:only-child) {
   display: inline-grid; place-items: center;
   min-width: 24px; height: 24px; padding-inline: 6px;
   border-radius: var(--radius-pill);
@@ -186,4 +186,11 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px
     transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
     transition-delay: calc(var(--i, 0) * 70ms);
   }
+}
+
+/* Celular: texto longo de botão quebra em duas linhas em vez de vazar. */
+@media (max-width: 480px) {
+  .btn { white-space: normal; text-align: center; text-wrap: balance; }
+  .btn-lg { padding-inline: var(--space-5); }
+  .btn svg { flex: none; }
 }

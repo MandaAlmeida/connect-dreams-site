@@ -2,6 +2,7 @@ import { CATEGORIES, CONFIG, pad, publishedProjects } from '../content';
 import { useCategoryFilter } from '../hooks/useCategoryFilter';
 import { projectHref } from '../hooks/useProjectRoute';
 import { reveal, stagger } from '../hooks/useReveal';
+import { DEMOS, demoHref, demoPhoto, proOf } from '../demo/demos';
 import { FeaturedCarousel } from './FeaturedCarousel';
 import { Icon } from './Icon';
 import { hueOf, ProjectCover } from './ProjectCover';
@@ -66,11 +67,7 @@ export function Projects() {
                     </h3>
                     <p className="project-card__summary">{p.summary}</p>
                     <div className="project-card__foot">
-                      <ul className="project-card__stack" aria-label="Tecnologias">
-                        {p.stack.slice(0, 3).map((t) => (
-                          <li key={t} className="tag">{t}</li>
-                        ))}
-                      </ul>
+                      <span className={'tag project-card__cat hue-' + hueOf(p.category)}>{p.category}</span>
                       <span className="project-card__go" aria-hidden="true">
                         <Icon name="arrowUpRight" size={18} />
                       </span>
@@ -87,6 +84,42 @@ export function Projects() {
           <button type="button" className="btn btn-secondary" onClick={() => setFilter('all')}>Ver todos os projetos</button>
         </div>
       )}
+
+      <div className="demos" aria-labelledby="demos-title">
+        <div className="demos__head">
+          <h3 id="demos-title" className="demos__title">Veja como ficaria o site do seu negócio</h3>
+          <p className="demos__lede">Modelos por segmento, com empresas fictícias. Abra, navegue e imagine com o seu nome, suas fotos e seus preços. Em todos dá para testar também a versão completa.</p>
+        </div>
+        <ul className="demos__grid">
+          {DEMOS.map((d) => {
+            const pro = proOf(d);
+            const photo = demoPhoto(d);
+            return (
+            <li key={d.id}>
+              <div className="demo-card">
+                <span className="demo-card__swatch" style={{
+                    background: photo
+                      ? `linear-gradient(0deg, rgba(12, 9, 7, 0.85) 0%, transparent 70%), center 30% / cover url(${photo.replace('../', './')})`
+                      : `radial-gradient(120% 90% at 100% 0%, ${d.colors.accent}88, transparent 60%), ${d.colors.bg}`,
+                    color: photo ? '#fff' : d.colors.text,
+                  }} aria-hidden="true">
+                  {d.business}
+                </span>
+                {/* O link do nome cobre o card inteiro; o link da versão completa fica por cima. */}
+                <a className="demo-card__name" href={demoHref(d.id)} target="_blank" rel="noopener">{d.segment}</a>
+                <span className="demo-card__text">{d.tagline}</span>
+                <span className="demo-card__go" aria-hidden="true">Ver Site Expresso <Icon name="arrowUpRight" size={16} /></span>
+                {pro && (
+                  <a className="demo-card__pro" href={demoHref(d.id, true, pro.v)} target="_blank" rel="noopener">
+                    <Icon name={pro.icon} size={16} /> {pro.cta}
+                  </a>
+                )}
+              </div>
+            </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
