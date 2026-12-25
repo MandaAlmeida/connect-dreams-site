@@ -167,3 +167,28 @@ textarea.input { min-height: 160px; resize: vertical; line-height: 1.5; }
 .form-msg--success svg { color: var(--ink-accent); }
 .form-msg--error { background: var(--accent-soft); color: var(--accent-soft-ink); }
 .form-msg--info { background: var(--surface); }
+
+/* Two flows: quick quote (WhatsApp) + detailed form behind a toggle */
+.contact__forms { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.quick__title { font-size: var(--text-xl); letter-spacing: -0.03em; }
+.quick__lede { margin-top: var(--space-2); color: var(--text-muted); }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-2); }
+.choice {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  min-height: 50px; padding: 10px 16px;
+  border: 1px solid var(--input-border); border-radius: var(--radius);
+  background: var(--bg); cursor: pointer;
+  font-size: var(--text-sm); font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); }
+.choice:has(input:focus-visible) { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.detailed-toggle .btn { width: 100%; justify-content: space-between; white-space: normal; text-align: left; }
+.quick__submit { justify-content: center; }
+
+/* Celular: opções em colunas iguais, sem quebrar dentro da pílula. */
+@media (max-width: 560px) {
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-self: stretch; border-radius: var(--radius); }
+  .seg__opt span { width: 100%; justify-content: center; padding-inline: 6px; border-radius: calc(var(--radius) - 4px); }
+}

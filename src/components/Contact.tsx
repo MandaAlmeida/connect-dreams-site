@@ -1,7 +1,9 @@
 import { BUDGETS, CONFIG, CONTACT_PREFS, WA_MESSAGES, projectTypes, waLink } from '../content';
+import { useEffect, useRef, useState } from 'react';
 import { MESSAGE_MAX, type useContactForm } from '../hooks/useContactForm';
 import { reveal } from '../hooks/useReveal';
 import { Icon, type IconName } from './Icon';
+import { QuickQuote } from './QuickQuote';
 import './Contact.css';
 
 type Form = ReturnType<typeof useContactForm>;
@@ -25,6 +27,13 @@ export function Contact({ form }: { form: Form }) {
   const sending = status === 'sending';
   const phoneRequired = v.contactPref === 'WhatsApp' || v.contactPref === 'Ligação';
 
+  // Detailed form (systems / e-mail): opens itself when a service or project preselects a type.
+  const [detailed, setDetailed] = useState(false);
+  const detailedRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (v.type) setDetailed(true);
+  }, [v.type]);
+
   // Shared props for validated fields: error state + description wiring.
   const a11y = (k: keyof typeof v, id: string) => ({
     id,
@@ -42,8 +51,8 @@ export function Contact({ form }: { form: Form }) {
           <span className="contact-band__ring contact-band__ring--a" aria-hidden="true" />
           <span className="contact-band__ring contact-band__ring--b" aria-hidden="true" />
           <div className="container contact-band__inner" ref={reveal} data-reveal>
-            {/* 07 enquanto a seção "Sobre mim" estiver desativada; volte para 08 ao reativá-la. */}
-            <p className="contact-band__kicker"><span>07</span> Contato</p>
+            {/* 08 enquanto a seção "Sobre mim" estiver desativada. */}
+            <p className="contact-band__kicker"><span>08</span> Contato</p>
             <h2 id="contato-title" className="contact-band__title">
               <span>Tem uma ideia ou um desafio para resolver?</span>
               <span>Vamos construir a solução juntos.</span>
@@ -55,7 +64,8 @@ export function Contact({ form }: { form: Form }) {
       <div className="container contact">
         <div className="contact__aside">
           <p className="contact__lede">
-            Conte o que você precisa. Respondemos com perguntas, uma visão inicial de caminho e os próximos passos, sem compromisso.
+            Para sites, o orçamento rápido leva menos de um minuto e chega direto no nosso WhatsApp. Para sistemas e
+            projetos maiores, use o formulário detalhado.
           </p>
           {channels.length > 0 && (
             <ul className="channels">
@@ -86,7 +96,27 @@ export function Contact({ form }: { form: Form }) {
           )}
         </div>
 
-        <form className="contact-form" noValidate onSubmit={submit} aria-describedby="form-status">
+        <div className="contact__forms">
+        <QuickQuote />
+
+        <div className="detailed-toggle">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            aria-expanded={detailed}
+            aria-controls="detailed-form"
+            onClick={() => {
+              setDetailed((d) => !d);
+              requestAnimationFrame(() => detailedRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+            }}
+          >
+            {detailed ? 'Fechar formulário detalhado' : 'Precisa de um sistema ou prefere e-mail? Formulário detalhado'}
+            <Icon name="arrowRight" size={16} style={{ transform: detailed ? 'rotate(-90deg)' : 'rotate(90deg)' }} />
+          </button>
+        </div>
+
+        <div id="detailed-form" ref={detailedRef} hidden={!detailed}>
+        <form className="contact-form" noValidate onSubmit={submit} aria-describedby="form-status" aria-label="Formulário detalhado">
           {/* Honeypot: hidden from people, filled by bots. Non-semantic name + display:none so browser
               autofill and password managers leave it empty (a field named "website" got autofilled). */}
           <div className="hp" aria-hidden="true">
@@ -205,6 +235,8 @@ export function Contact({ form }: { form: Form }) {
             </div>
           </div>
         </form>
+        </div>
+        </div>
       </div>
     </section>
   );
