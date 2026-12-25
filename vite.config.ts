@@ -38,4 +38,10 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), googleTags(loadEnv(mode, '.', 'VITE_'))],
   // Relative base so the build works from any folder or subpath (GitHub Pages, S3, etc.).
   base: './',
+  build: {
+    rollupOptions: {
+      // Site principal + página de demonstrações por segmento (/demo/?s=barbearia).
+      input: { main: 'index.html', demo: 'demo/index.html' },
+    },
+  },
 }));
